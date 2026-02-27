@@ -1,0 +1,842 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #F4F6F9;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A1F44, #0077B6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Blur Molecules */
+.background-molecules,
+.background-molecule-structure {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Blur Circles */
+.molecule {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.4;
+    animation: float 12s infinite alternate ease-in-out;
+}
+
+.m1 { width: 250px; height: 250px; background: #00E5FF; top: 10%; left: 15%; }
+.m2 { width: 300px; height: 300px; background: #39FF14; bottom: 10%; right: 15%; }
+.m3 { width: 200px; height: 200px; background: #0077B6; top: 60%; left: 40%; }
+.m4 { width: 220px; height: 220px; background: #A8E6CF; top: 20%; right: 25%; }
+
+/* Molecule Structure Nodes */
+.node {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+}
+
+.n1 { background: #00E5FF; top: 20%; left: 15%; }
+.n2 { background: #39FF14; top: 35%; left: 35%; }
+.n3 { background: #0077B6; top: 60%; left: 25%; }
+.n4 { background: #A8E6CF; top: 45%; left: 60%; }
+.n5 { background: #00E5FF; top: 25%; left: 75%; }
+
+/* Connection Lines */
+.line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(to right, #00E5FF, #39FF14);
+    box-shadow: 0 0 10px #00E5FF;
+    opacity: 0.6;
+}
+
+.l1 { width: 220px; top: 30%; left: 20%; transform: rotate(20deg); }
+.l2 { width: 200px; top: 50%; left: 30%; transform: rotate(-15deg); }
+.l3 { width: 250px; top: 40%; left: 50%; transform: rotate(25deg); }
+.l4 { width: 180px; top: 28%; left: 60%; transform: rotate(-10deg); }
+
+/* Floating Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-40px); }
+}
+
+/* Title Box */
+.title-box {
+    background-color: #0077B6;
+    padding: 20px 60px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 20px rgba(0, 229, 255, 0.3);
+    z-index: 2;
+}
+
+.title-box h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    color: #00E5FF;
+}
+
+/* Subtitle */
+.subtitle {
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+    margin-top: 25px;
+    color: #A8E6CF;
+    z-index: 2;
+}
+
+/* Description Box */
+.description-box {
+    background-color: #0077B6;
+    padding: 25px 40px;
+    border-radius: 12px;
+    margin-top: 30px;
+    max-width: 700px;
+    box-shadow: 0px 8px 20px rgba(0, 229, 255, 0.3);
+    z-index: 2;
+}
+
+.description-box p {
+    color: #E0F7FF;
+    line-height: 1.6;
+}
+
+/* Learn More Button */
+.learn-btn {
+    margin-top: 35px;
+    padding: 12px 30px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0077B6;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 119, 182, 0.4);
+    transition: 0.3s ease;
+    z-index: 2;
+}
+
+.learn-btn:hover {
+    background-color: #00E5FF;
+    color: #0A1F44;
+    transform: translateY(-3px);
+}
+
+/* IMPORTANCE SECTION */
+.importance-section {
+    height: 100vh;              /* full screen */
+    display: flex;              /* center content */
+    flex-direction: column;
+    justify-content: center;    /* vertical center */
+    align-items: center;        /* horizontal center */
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    position: relative;
+    text-align: center;
+}
+
+.importance-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    color: #0A1F44;
+    margin-bottom: 70px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Bubble Layout */
+.bubble-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.bubble {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    animation: floatBubble 6s infinite alternate ease-in-out;
+}
+.bubble {
+    position: relative;
+    z-index: 2;
+}
+
+/* Shadow Under Bubble */
+.bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.b1 { background: linear-gradient(135deg, #0077B6, #00E5FF); }
+.b2 { background: linear-gradient(135deg, #39FF14, #A8E6CF); animation-delay: 1s; }
+.b3 { background: linear-gradient(135deg, #0077B6, #39FF14); animation-delay: 2s; }
+
+@keyframes floatBubble {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-20px); }
+}
+.glucose {
+    position: absolute;
+    width: 260px;
+    opacity: 0.35; /* brighter */
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6));
+    animation: driftGlucose 30s infinite alternate ease-in-out;
+}
+
+/* Positions */
+.g1 { top: 15%; left: 8%; }
+.g2 { bottom: 10%; right: 12%; animation-duration: 35s; }
+.g3 { top: 55%; left: 20%; animation-duration: 28s; }
+.g4 { top: 30%; right: 25%; animation-duration: 32s; }
+
+@keyframes driftGlucose {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+    100% {
+        transform: translate(50px, -40px) rotate(20deg);
+    }
+}
+
+/* Make Importance Section Relative */
+.importance-section {
+    position: relative;
+}
+/* PROBLEM PAGE */
+
+.problem-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #06142E, #0A1F44);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+.problem-title {
+    font-size: 48px;
+    margin-bottom: 60px;
+    color: #00E5FF;
+}
+
+.problem-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.problem-box {
+    width: 280px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0, 229, 255, 0.1);
+    border: 2px solid #00E5FF;
+    font-size: 18px;
+    transition: 0.4s;
+}
+
+.problem-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #00E5FF;
+}
+/* RIGHT ARROW */
+
+.right-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+}
+
+.right-arrow::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-top: 4px solid #0077B6;
+    border-right: 4px solid #0077B6;
+    transform: rotate(45deg);
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: rotate(45deg) translateX(0); }
+    50% { transform: rotate(45deg) translateX(6px); }
+}
+/* ================= PROBLEM PAGE ================= */
+
+.problem-section {
+    min-height: 100vh;
+    background: #06142E;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.problem-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 44px;
+    margin-bottom: 70px;
+    color: #00E5FF;
+}
+
+.problem-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Row Layout */
+.problem-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+/* Center the bottom single box */
+.center-row {
+    justify-content: center;
+}
+
+/* Problem Boxes */
+.problem-box {
+    width: 320px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 2px solid #00E5FF;
+    backdrop-filter: blur(10px);
+
+    /* Soft shadow */
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+
+    /* Animation initial state */
+    opacity: 0;
+    transform: translateY(40px);
+
+    animation: floatBox 4s ease-in-out infinite,
+               fadeInUp 1s forwards;
+
+    transition: 0.4s ease;
+}
+
+/* Glow effect */
+.problem-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00E5FF;
+}
+
+.problem-box h3 {
+    margin-bottom: 15px;
+    color: #39FF14;
+}
+
+.problem-box p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+/* Floating animation */
+@keyframes floatBox {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Delay each box */
+.problem-row .problem-box:nth-child(1) {
+    animation-delay: 0.3s, 0.3s;
+}
+
+.problem-row .problem-box:nth-child(2) {
+    animation-delay: 0.6s, 0.6s;
+}
+
+.center-row .problem-box {
+    animation-delay: 0.9s, 0.9s;
+}
+/* ================= BACKGROUND PULSING CIRCLES ================= */
+
+.problem-section::before,
+.problem-section::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(0, 229, 255, 0.4) 0%,
+        rgba(0, 229, 255, 0.15) 40%,
+        transparent 70%);
+    animation: pulseBG 8s infinite ease-in-out;
+    z-index: 0;
+}
+
+/* Top right */
+.problem-section::before {
+    top: -200px;
+    right: -200px;
+}
+
+/* Bottom left */
+.problem-section::after {
+    bottom: -200px;
+    left: -200px;
+    animation-delay: 4s;
+}
+
+@keyframes pulseBG {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+}
+.problem-container,
+.problem-title,
+.problem-row {
+    position: relative;
+    z-index: 2;
+}
+/* ================= PROBLEM PAGE BACKGROUND ANIMATION ================= */
+.molecule-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 0; /* behind content */
+}
+
+/* Each floating molecule */
+.molecule-bg .molecule {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(0,229,255,0.4), rgba(57,255,20,0.2), transparent 70%);
+    border-radius: 50%;
+    animation: floatMolecule 15s infinite ease-in-out;
+    opacity: 0.5;
+}
+
+/* Different positions and durations */
+.molecule-bg .m1 { top: 10%; left: 5%; animation-duration: 18s; }
+.molecule-bg .m2 { top: 40%; left: 70%; animation-duration: 22s; }
+.molecule-bg .m3 { top: 65%; left: 30%; animation-duration: 20s; }
+.molecule-bg .m4 { top: 80%; left: 55%; animation-duration: 25s; }
+
+@keyframes floatMolecule {
+    0%   { transform: translate(0, 0) scale(1); opacity:0.5; }
+    25%  { transform: translate(30px, -20px) scale(1.1); opacity:0.6; }
+    50%  { transform: translate(-20px, 30px) scale(1.2); opacity:0.7; }
+    75%  { transform: translate(25px, -25px) scale(1.1); opacity:0.6; }
+    100% { transform: translate(0, 0) scale(1); opacity:0.5; }
+}
+.problem-title,
+.problem-container {
+    position: relative;
+    z-index: 2;
+}
+/* Floating animation for problem boxes */
+@keyframes floatBox {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }  /* move up */
+    100% { transform: translateY(0px); }
+}
+
+/* Apply floating + fade-in to all boxes */
+.problem-box {
+    width: 320px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 2px solid #00E5FF;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+
+    /* Start hidden for fade-in */
+    opacity: 0;
+
+    /* Animation: fade in + floating */
+    animation: fadeInUp 1s forwards, floatBox 4s ease-in-out infinite;
+}
+
+/* Fade in */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating effect */
+@keyframes floatBox {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* Stagger each box for better effect */
+.problem-row .problem-box:nth-child(1) {
+    animation-delay: 0.3s, 0s;  /* first number is for fadeInUp, second for floatBox */
+}
+.problem-row .problem-box:nth-child(2) {
+    animation-delay: 0.6s, 0.2s;
+}
+.center-row .problem-box {
+    animation-delay: 0.9s, 0.4s;
+}
+/* Container for background dots */
+.dots-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 0; /* behind the content */
+}
+
+/* Individual dots */
+.dots-bg span {
+    position: absolute;
+    display: block;
+    width: 15px;
+    height: 15px;
+    background: rgba(0, 229, 255, 0.5);
+    border-radius: 50%;
+    animation: floatDot 6s infinite ease-in-out;
+}
+
+/* Random positions for each dot */
+.dots-bg span:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+.dots-bg span:nth-child(2) { top: 40%; left: 70%; animation-delay: 1s; }
+.dots-bg span:nth-child(3) { top: 65%; left: 30%; animation-delay: 2s; }
+.dots-bg span:nth-child(4) { top: 80%; left: 50%; animation-delay: 3s; }
+.dots-bg span:nth-child(5) { top: 30%; left: 85%; animation-delay: 4s; }
+
+/* Floating + pulsing animation */
+@keyframes floatDot {
+    0% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.6;
+    }
+}
+/* RIGHT ARROW */
+.right-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    z-index: 3; /* above everything */
+}
+
+.right-arrow::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-top: 4px solid #00E5FF;
+    border-right: 4px solid #00E5FF;
+    transform: rotate(45deg);
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: rotate(45deg) translateX(0); }
+    50% { transform: rotate(45deg) translateX(6px); }
+}
+.solution-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A1F44, #0077B6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.solution-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    color: #00E5FF;
+}
+/* ================= SOLUTION PAGE ================= */
+.solution-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A1F44, #0077B6);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background molecules (same as problem page) */
+.molecule-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.molecule-bg .molecule {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.4), rgba(57, 255, 20, 0.2), transparent 70%);
+    border-radius: 50%;
+    animation: floatMolecule 15s infinite linear;
+    opacity: 0.5;
+}
+
+.molecule-bg .molecule:nth-child(1) { top: 20%; left: 10%; animation-duration: 18s; }
+.molecule-bg .molecule:nth-child(2) { top: 60%; left: 70%; animation-duration: 22s; }
+.molecule-bg .molecule:nth-child(3) { top: 40%; left: 40%; animation-duration: 20s; }
+.molecule-bg .molecule:nth-child(4) { top: 75%; left: 20%; animation-duration: 25s; }
+
+@keyframes floatMolecule {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-60px) translateX(40px); }
+    100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* Title */
+.solution-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    margin-bottom: 60px;
+    color: #00E5FF;
+    position: relative;
+    z-index: 2;
+}
+
+/* Container for boxes */
+.solution-container {
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Row layout */
+.solution-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.center-row {
+    justify-content: center;
+}
+/* ================= SOLUTION PAGE ================= */
+.solution-section {
+    min-height: 100vh;
+    background: #06142E; /* Dark blue */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+/* Page Title */
+.solution-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    margin-bottom: 70px;
+    color: #A8E6FF; /* Light blue */
+    text-align: center;
+    z-index: 2;
+}
+
+/* Container for boxes */
+.solution-container {
+    max-width: 1000px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Row layout */
+.solution-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.center-row {
+    justify-content: center;
+}
+
+/* Solution Boxes */
+.solution-box {
+    width: 320px;
+    padding: 30px;
+    border-radius: 15px;
+    background: #0A1F44; /* Dark blue box */
+    border: 2px solid #00E5FF; /* Neon blue border */
+    color: white;
+
+    /* Neon glow */
+    box-shadow: 0 0 20px #39FF14, 0 0 40px #39FF14, 0 0 60px #39FF14;
+
+    /* Floating animation */
+    animation: floatBox 4s ease-in-out infinite, fadeInUp 1s forwards;
+
+    /* Initial hidden state */
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition: 0.4s ease;
+}
+
+.solution-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #39FF14, 0 0 60px #39FF14, 0 0 90px #39FF14;
+}
+
+.solution-box h3 {
+    margin-bottom: 15px;
+    color: #00E5FF; /* Neon blue heading */
+}
+
+.solution-box p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Floating animation */
+@keyframes floatBox {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation delays */
+.solution-row .solution-box:nth-child(1) { animation-delay: 0.3s, 0.3s; }
+.solution-row .solution-box:nth-child(2) { animation-delay: 0.6s, 0.6s; }
+.center-row .solution-box { animation-delay: 0.9s, 0.9s; }
+
+/* Right arrow */
+.right-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.right-arrow::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-top: 4px solid #00E5FF;
+    border-right: 4px solid #00E5FF;
+    transform: rotate(45deg);
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: rotate(45deg) translateX(0); }
+    50% { transform: rotate(45deg) translateX(6px); }
+}
